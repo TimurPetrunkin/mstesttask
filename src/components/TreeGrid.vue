@@ -75,7 +75,7 @@ const onGridReady = (params: any) => {
       :treeData="true"
       :groupDisplayType="'custom'"
       :animateRows="true"
-      :groupDefaultExpanded="-1"
+      :groupDefaultExpanded="0"
       :getDataPath="getDataPath"
       @grid-ready="onGridReady"
     >
