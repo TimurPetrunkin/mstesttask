@@ -1,11 +1,27 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import TreeGrid from '@/components/TreeGrid.vue'
+import type { TreeItem } from '@/classes/TreeStore.ts'
+const testItems: TreeItem[] = [
+  { id: 1, parent: null, label: 'Айтем 1' },
+  { id: '91064cee', parent: 1, label: 'Айтем 2' },
+  { id: 3, parent: 1, label: 'Айтем 3' },
+  { id: 4, parent: '91064cee', label: 'Айтем 4' },
+  { id: 5, parent: '91064cee', label: 'Айтем 5' },
+  { id: 6, parent: '91064cee', label: 'Айтем 6' },
+  { id: 7, parent: 4, label: 'Айтем 8' },
+  { id: 8, parent: 4, label: 'Айтем 9' },
+]
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div class="main">
+    <TreeGrid :items="testItems" />
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.main {
+  height: 100vh;
+  width: 100%;
+}
+</style>
