@@ -20,6 +20,9 @@ const columnDefs = ref([
       if (!params.data) return ''
       return params.node.rowIndex + 1
     },
+    cellStyle: (params: any) => {
+      return { fontWeight: 'bold' }
+    },
   },
   {
     headerName: 'Категория',
@@ -30,16 +33,18 @@ const columnDefs = ref([
     },
     valueGetter: (params: any) => {
       if (!params.data) return ''
-      const children = store.getChildren(params.data.id)
-      return children.length > 0 ? 'Группа' : 'Элемент'
+      return params.node.group ? 'Группа' : 'Элемент'
     },
     cellStyle: (params: any) => {
-      return params.value === 'Группа' ? { fontWeight: 'bold' } : null
+      return params.node.group ? { fontWeight: 'bold' } : null
     },
   },
   {
     field: 'label',
     headerName: 'Наименование',
+    cellStyle: (params: any) => {
+      return params.node.group ? { fontWeight: 'bold' } : null
+    },
   },
 ])
 
